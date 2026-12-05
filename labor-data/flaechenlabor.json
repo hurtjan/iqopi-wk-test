@@ -1,0 +1,271 @@
+{
+ "schema": "1.0.0",
+ "produkt": "flaechenlabor",
+ "weitergabe": "nur Labor, nicht Zenodo",
+ "quelle_tif": "abschichtung.tif",
+ "quelle_sha256": "7def042e84ad",
+ "band_schema": "varianten-55-dez-2026",
+ "crs": "EPSG:31287",
+ "pixel_m": 25.00000000000001,
+ "width": 24001,
+ "height": 14001,
+ "origin": [
+  99987.5,
+  600012.5000000002
+ ],
+ "dtype": "uint16",
+ "nodata": 0,
+ "baender": [
+  "quellen",
+  "fest",
+  "land",
+  "referenz",
+  "hoehe_klasse25"
+ ],
+ "zusatz": [
+  {
+   "datei": "flaechenlabor_gelaende.tif",
+   "baender": [
+    "hang",
+    "pd"
+   ]
+  }
+ ],
+ "skalen": {
+  "hoehe_klasse25": 25.0,
+  "hang": 0.01,
+  "pd": 5.0
+ },
+ "quellen": [
+  {
+   "bit": 0,
+   "key": "siedlung",
+   "band": "official_settlement_source",
+   "abstand_m": null,
+   "label": "Siedlung (Wohnbauland)"
+  },
+  {
+   "bit": 1,
+   "key": "hig",
+   "band": "haeuser_im_gruenen_source",
+   "abstand_m": 750.0,
+   "label": "Häuser im Grünen"
+  },
+  {
+   "bit": 2,
+   "key": "nichtwohn",
+   "band": "nonresidential_hulls_source",
+   "abstand_m": 25.0,
+   "label": "Nicht-Wohn-Hüllen"
+  },
+  {
+   "bit": 3,
+   "key": "seilbahn_geb",
+   "band": "cableway_buildings_source",
+   "abstand_m": 50.0,
+   "label": "Seilbahn-Gebäude"
+  },
+  {
+   "bit": 4,
+   "key": "gebaeude",
+   "band": "general_buildings_source",
+   "abstand_m": 25.0,
+   "label": "Sonstige Gebäude"
+  }
+ ],
+ "fest": [
+  {
+   "bit": 0,
+   "key": "hig_noe",
+   "band": "haeuser_im_gruenen_noe_pdf",
+   "gruppe": "Mensch",
+   "label": "Häuser im Grünen NÖ (SekROP-Zonen)",
+   "ausschluss": true
+  },
+  {
+   "bit": 1,
+   "key": "autobahn",
+   "band": "road_motorway_trunk",
+   "gruppe": "Mensch",
+   "label": "Autobahnen, Schnellstraßen",
+   "ausschluss": true
+  },
+  {
+   "bit": 2,
+   "key": "landesstrasse",
+   "band": "road_federal_state",
+   "gruppe": "Mensch",
+   "label": "Bundes- und Landesstraßen",
+   "ausschluss": true
+  },
+  {
+   "bit": 3,
+   "key": "bahn",
+   "band": "rail_main",
+   "gruppe": "Mensch",
+   "label": "Bahnstrecken",
+   "ausschluss": true
+  },
+  {
+   "bit": 4,
+   "key": "seilbahn",
+   "band": "cableway_people_150m",
+   "gruppe": "Mensch",
+   "label": "Personenseilbahnen",
+   "ausschluss": true
+  },
+  {
+   "bit": 5,
+   "key": "militaer",
+   "band": "military_restricted_area",
+   "gruppe": "Mensch",
+   "label": "Militär",
+   "ausschluss": true
+  },
+  {
+   "bit": 6,
+   "key": "flughafen",
+   "band": "airport_area_major",
+   "gruppe": "Mensch",
+   "label": "Flughafenareale",
+   "ausschluss": true
+  },
+  {
+   "bit": 7,
+   "key": "anflug",
+   "band": "airport_runway_corridor_5km",
+   "gruppe": "Mensch",
+   "label": "An- und Abflugkorridore",
+   "ausschluss": true
+  },
+  {
+   "bit": 8,
+   "key": "freileitung",
+   "band": "power_lines_110kv_plus",
+   "gruppe": "Mensch",
+   "label": "Freileitungen ≥ 110 kV",
+   "ausschluss": true
+  },
+  {
+   "bit": 9,
+   "key": "natur",
+   "band": "nature_protection_areas",
+   "gruppe": "Natur",
+   "label": "Amtliche Schutzgebiete",
+   "ausschluss": true
+  },
+  {
+   "bit": 10,
+   "key": "hang",
+   "band": "geography_slope_too_steep",
+   "gruppe": "Geografie",
+   "label": "Hangneigung > 15°",
+   "ausschluss": true
+  },
+  {
+   "bit": 11,
+   "key": "hoehe",
+   "band": "geography_elevation_too_high",
+   "gruppe": "Geografie",
+   "label": "Seehöhe > 2.500 m",
+   "ausschluss": true
+  },
+  {
+   "bit": 12,
+   "key": "wind",
+   "band": "geography_wind_too_low",
+   "gruppe": "Geografie",
+   "label": "Zu wenig Wind",
+   "ausschluss": true
+  },
+  {
+   "bit": 13,
+   "key": "wasser",
+   "band": "geography_water_bodies",
+   "gruppe": "Geografie",
+   "label": "Gewässer",
+   "ausschluss": true
+  },
+  {
+   "bit": 14,
+   "key": "zonen",
+   "band": "official_wind_zoning",
+   "gruppe": "Info",
+   "label": "Amtliche Windkraftzonen",
+   "ausschluss": false
+  }
+ ],
+ "referenz": [
+  {
+   "bit": 0,
+   "key": "rest_roh",
+   "band": "available_after_all_exclusions_raw"
+  },
+  {
+   "bit": 1,
+   "key": "siedlung_zone",
+   "band": "settlement_buffer"
+  },
+  {
+   "bit": 2,
+   "key": "hig_zone",
+   "band": "haeuser_im_gruenen"
+  },
+  {
+   "bit": 3,
+   "key": "nichtwohn_zone",
+   "band": "nonresidential_hulls_buffer"
+  },
+  {
+   "bit": 4,
+   "key": "seilbahn_geb_zone",
+   "band": "cableway_buildings_buffer"
+  },
+  {
+   "bit": 5,
+   "key": "gebaeude_zone",
+   "band": "general_buildings_buffer"
+  },
+  {
+   "bit": 6,
+   "key": "alle_ausschluesse",
+   "band": "all_exclusions"
+  },
+  {
+   "bit": 7,
+   "key": "rest_10ha",
+   "band": "available_cleaned_min_10ha"
+  }
+ ],
+ "laender": {
+  "1": "Burgenland",
+  "2": "Kärnten",
+  "3": "Niederösterreich",
+  "4": "Oberösterreich",
+  "5": "Salzburg",
+  "6": "Steiermark",
+  "7": "Tirol",
+  "8": "Vorarlberg",
+  "9": "Wien"
+ },
+ "siedlung_abstand_je_land": {
+  "Burgenland": 1200.0,
+  "Kärnten": 1000.0,
+  "Niederösterreich": 1200.0,
+  "Oberösterreich": 1000.0,
+  "Salzburg": 1000.0,
+  "Steiermark": 1000.0,
+  "Tirol": 1000.0,
+  "Vorarlberg": 1000.0,
+  "Wien": 1000.0
+ },
+ "siedlung_abstand_grenze_m": 1000.0,
+ "abstand_regel": "Zelle in Zone, wenn (dx² + dy²) ≤ (abstand / pixel)² in Zellen, wie pipeline.kern.distance_engine.circular_kernel",
+ "hoehe_max_m": 2500.0,
+ "hang_max_grad": 15.0,
+ "wind_min_w_m2": 159.4971,
+ "skalen_regel": "Wert = gespeichert × skalen[band] für hoehe_klasse25, hang, pd; 0 = keine Daten (gültige Werte sind mindestens 1)",
+ "gelaende_regel": "Höhe: ausgeschlossen, wenn hoehe_klasse25 > 0 und hoehe_klasse25 ≥ T/25 (dgm ≥ T; Produzent: dgm > T, bei T = Vorgabe daher fest-Bit 11 verwenden). Hang: ausgeschlossen, wenn hang > 0 und hang × 0.01 > tan(grad) · 100 (Prozent je 100-m-Block); bei Vorgabe fest-Bit 10 verwenden",
+ "wind_regel": "ausgeschlossen, wenn pd = 0 (keine Daten) oder pd × 5 < min (W/m²); bei Vorgabe fest-Bit 12 verwenden (5-W/m²-Rundung weicht nahe der Schwelle ab)",
+ "min_flaeche_ha": 10.0
+}

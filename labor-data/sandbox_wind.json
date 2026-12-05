@@ -1,0 +1,25 @@
+{
+ "schema": "1.0.0",
+ "crs": "EPSG:31287",
+ "pixel_m": 100.0,
+ "width": 6001,
+ "height": 3501,
+ "origin": [
+  99987.5,
+  600012.5000000002
+ ],
+ "baender": [
+  "weibull_a",
+  "weibull_k",
+  "hoehe",
+  "hang_pct"
+ ],
+ "skalen": {
+  "weibull_a": 100,
+  "weibull_k": 1000,
+  "hoehe": 10,
+  "hang_pct": 100
+ },
+ "nodata": 0,
+ "regel": "Wert = gespeichert / skala; 0 = keine Daten (echte Werte werden auf mindestens 1 gesetzt). Weibull k kann unter 1 liegen (inneralpine Täler)."
+}

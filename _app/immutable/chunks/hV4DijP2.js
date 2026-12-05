@@ -1,0 +1,1 @@
+var e=new Map;function t(t,n=0){let r=e.get(n);return r||(r=new Intl.NumberFormat(`de-DE`,{maximumFractionDigits:n}),e.set(n,r)),r.format(t)}export{t};

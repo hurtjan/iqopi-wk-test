@@ -1,0 +1,1 @@
+export const env={"PUBLIC_STATIC_TILES":"1"}

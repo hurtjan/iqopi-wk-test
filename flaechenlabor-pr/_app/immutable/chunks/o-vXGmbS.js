@@ -1,0 +1,1 @@
+var e=`/data/osm_turbines.json`,t=`/iqopi-wk-test`.replace(/\/+$/,``),n=`ENTWURF · Vorschlag Flächenlabor`;export{e as n,n as r,t};

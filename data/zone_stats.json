@@ -1,0 +1,66 @@
+{
+  "count": 4036,
+  "totalHa": 355772,
+  "perBundesland": {
+    "Niederösterreich": 143782,
+    "Burgenland": 55458,
+    "Steiermark": 48483,
+    "Oberösterreich": 37228,
+    "Kärnten": 27132,
+    "Salzburg": 19448,
+    "Tirol": 18948,
+    "Vorarlberg": 4917,
+    "Wien": 295,
+    "(unassigned)": 81
+  },
+  "variants": {
+    "1km": {
+      "count": 4311,
+      "totalHa": 416353,
+      "perBundesland": {
+        "Niederösterreich": 189513,
+        "Burgenland": 70342,
+        "Steiermark": 48474,
+        "Oberösterreich": 37284,
+        "Kärnten": 27132,
+        "Salzburg": 19448,
+        "Tirol": 18948,
+        "Vorarlberg": 4917,
+        "Wien": 180,
+        "(unassigned)": 116
+      }
+    },
+    "1d2km": {
+      "count": 3821,
+      "totalHa": 341685,
+      "perBundesland": {
+        "Niederösterreich": 143692,
+        "Burgenland": 55239,
+        "Steiermark": 45484,
+        "Oberösterreich": 31281,
+        "Kärnten": 24439,
+        "Salzburg": 18508,
+        "Tirol": 18195,
+        "Vorarlberg": 4711,
+        "(unassigned)": 81,
+        "Wien": 54
+      }
+    },
+    "800m": {
+      "count": 4842,
+      "totalHa": 504115,
+      "perBundesland": {
+        "Niederösterreich": 244232,
+        "Burgenland": 88160,
+        "Steiermark": 52000,
+        "Oberösterreich": 44381,
+        "Kärnten": 29515,
+        "Salzburg": 20268,
+        "Tirol": 19766,
+        "Vorarlberg": 5147,
+        "Wien": 509,
+        "(unassigned)": 138
+      }
+    }
+  }
+}

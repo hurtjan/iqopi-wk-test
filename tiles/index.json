@@ -1,0 +1,56 @@
+{
+ "windkraft_exclusion_bands": [
+  {
+   "file": "windkraft_exclusion_bands.z5-13.pmtiles",
+   "minzoom": 5,
+   "maxzoom": 13
+  },
+  {
+   "file": "windkraft_exclusion_bands.z14-14.pmtiles",
+   "minzoom": 14,
+   "maxzoom": 14
+  }
+ ],
+ "windkraft_possible_zones": [
+  {
+   "file": "windkraft_possible_zones.pmtiles",
+   "minzoom": 4,
+   "maxzoom": 14
+  }
+ ],
+ "windkraft_possible_zones_1km": [
+  {
+   "file": "windkraft_possible_zones_1km.pmtiles",
+   "minzoom": 4,
+   "maxzoom": 14
+  }
+ ],
+ "windkraft_possible_zones_1d2km": [
+  {
+   "file": "windkraft_possible_zones_1d2km.pmtiles",
+   "minzoom": 4,
+   "maxzoom": 14
+  }
+ ],
+ "windkraft_possible_zones_800m": [
+  {
+   "file": "windkraft_possible_zones_800m.pmtiles",
+   "minzoom": 4,
+   "maxzoom": 14
+  }
+ ],
+ "municipalities-at": [
+  {
+   "file": "municipalities-at.pmtiles",
+   "minzoom": 5,
+   "maxzoom": 12
+  }
+ ],
+ "windkraft_classification": [
+  {
+   "file": "windkraft_classification.pmtiles",
+   "minzoom": 6,
+   "maxzoom": 13
+  }
+ ]
+}
