@@ -9,6 +9,7 @@ gebaute Stand im Wurzelordner dieses Repos.
 | `winddashboard/` | Dashboard ([klimadashboard/winddashboard](https://github.com/klimadashboard/winddashboard)), Branch `feat/windradlabor` (enthält `feat/flaechenlabor`) | neue und geänderte Dateien, gleiche Pfade wie im Repo |
 | `abschichtung/` | Produzent der Ausschlussflächen (Python), Branch `feat/sandbox` | Export der Labor-Dateien (`out/`) |
 | `plan_laerm_schatten_windradlabor.md` | — | Plan: Lärm und Schattenwurf im Windradlabor |
+| `statische-testseite.patch`, `svelte.config.static.js`, `winddashboard/src/lib/config/staticTiles.ts` | — | Anpassungen, mit denen diese statische Testseite gebaut wird (adapter-static, PMTiles) |
 
 ## Wie die Teile zusammenpassen
 
@@ -45,3 +46,14 @@ abschichtung.tif (55 Bänder)
 - Lärm/Schatten (Plan) bauen auf denselben Teilen auf: Gebäude-Bits aus
   `flaechenlabor.tif` als Empfänger, Höhe aus `hoehe_klasse25`, Rechnung im
   bestehenden Worker, Umkehrung über die vorhandene Abstandsrechnung.
+
+## Windradlabor: Reiter Lärm und Schatten (Entwurf)
+
+Neu im Windradlabor sind die Reiter **Lärm** und **Schatten**. Beide rechnen im
+bestehenden Worker ein Feld je Zelle (Lärm nach Interimsverfahren mit Bestand,
+Schatten mit Sichtprüfung, Gebäude als Empfänger) und zeigen es als Ebene und
+Zusammenfassung. Code: `winddashboard/src/lib/labor/wind/impact/`
+(`noise.ts`, `shadow.ts`, `sun.ts`, `field.ts`, `contour.ts`) und die
+Oberfläche `ui/NoisePanel.svelte`, `ui/ShadowPanel.svelte`, `ui/ImpactPanel.svelte`,
+`ui/impactLayer.ts`. Beschreibung: `winddashboard/docs/windradlabor-laerm-schatten.md`.
+Modellrechnung für Tests, keine Gutachten.

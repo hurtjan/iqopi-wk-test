@@ -1,0 +1,920 @@
+diff --git a/src/app.html b/src/app.html
+index 3addb08..f685515 100644
+--- a/src/app.html
++++ b/src/app.html
+@@ -4,10 +4,10 @@
+ 		<meta charset="utf-8" />
+ 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+ 		<meta name="text-scale" content="scale" />
+-		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+-		<link rel="manifest" href="/site.webmanifest" />
++		<link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="48x48" />
++		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
++		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
++		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
+ 		<meta name="theme-color" content="#1d4ed8" />
+ 		<meta name="author" content="Klimadashboard" />
+ 		<link rel="preconnect" href="https://fonts.googleapis.com" />
+diff --git a/src/lib/components/DonationBanner.svelte b/src/lib/components/DonationBanner.svelte
+index 164967c..39489fd 100644
+--- a/src/lib/components/DonationBanner.svelte
++++ b/src/lib/components/DonationBanner.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	/**
+ 	 * Spendenbanner wie in klimadashboard-core (sections/footer/DonationBanner.svelte),
+ 	 * gestalterisch an diese Seite angepasst: weiße Karte mit Schatten wie die
+@@ -28,12 +29,12 @@
+ 	const deductibleIn = 'Österreich und Deutschland';
+ 
+ 	const paymentMethods = [
+-		{ src: '/payment/apple-pay.svg', label: 'Apple Pay' },
+-		{ src: '/payment/google-pay.svg', label: 'Google Pay' },
+-		{ src: '/payment/visa.svg', label: 'Visa' },
+-		{ src: '/payment/mastercard.svg', label: 'Mastercard' },
+-		{ src: '/payment/eps.svg', label: 'EPS' },
+-		{ src: '/payment/klarna.svg', label: 'Klarna' }
++		{ src: base + '/payment/apple-pay.svg', label: 'Apple Pay' },
++		{ src: base + '/payment/google-pay.svg', label: 'Google Pay' },
++		{ src: base + '/payment/visa.svg', label: 'Visa' },
++		{ src: base + '/payment/mastercard.svg', label: 'Mastercard' },
++		{ src: base + '/payment/eps.svg', label: 'EPS' },
++		{ src: base + '/payment/klarna.svg', label: 'Klarna' }
+ 	];
+ 
+ 	let amount = $state(50);
+@@ -42,7 +43,7 @@
+ 	let impressionSent = false;
+ 
+ 	// Auf der Startseite läuft zuerst die Story als Vollbild-Overlay.
+-	const inStory = $derived($page.url.pathname === '/' && !$storyComplete);
++	const inStory = $derived($page.url.pathname === base + '/' && !$storyComplete);
+ 	const visible = $derived(!dismissed && delayPassed && !inStory);
+ 
+ 	const donateHref = $derived(
+diff --git a/src/lib/components/DotGrid.svelte b/src/lib/components/DotGrid.svelte
+index 1afc0f2..55586a5 100644
+--- a/src/lib/components/DotGrid.svelte
++++ b/src/lib/components/DotGrid.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { onMount } from 'svelte';
+ 	import { mapInstance } from '$lib/stores/windStore';
+ 
+@@ -39,7 +40,7 @@
+ 	// ── Austria outline ────────────────────────────────────────────────────────
+ 	async function loadOutline() {
+ 		try {
+-			const feat = await fetch('/data/austria_outline.json').then(r => r.json()) as
++			const feat = await fetch(base + '/data/austria_outline.json').then(r => r.json()) as
+ 				GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon>;
+ 			const geo = feat.geometry;
+ 			outlineRings = geo.type === 'Polygon'
+diff --git a/src/lib/components/HexbinOverlay.svelte b/src/lib/components/HexbinOverlay.svelte
+index a1fc0c1..3f75a50 100644
+--- a/src/lib/components/HexbinOverlay.svelte
++++ b/src/lib/components/HexbinOverlay.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { onMount, onDestroy } from 'svelte';
+ 	import { mapInstance, vizMode } from '$lib/stores/windStore';
+ 
+@@ -22,7 +23,7 @@
+ 		const [{ Deck }, { HexagonLayer }, geo] = await Promise.all([
+ 			import('@deck.gl/core'),
+ 			import('@deck.gl/aggregation-layers'),
+-			fetch('/data/zone_centroids.json').then(r => r.json()),
++			fetch(base + '/data/zone_centroids.json').then(r => r.json()),
+ 		]);
+ 
+ 		const features: any[] = geo.features;
+diff --git a/src/lib/components/Inspector.svelte b/src/lib/components/Inspector.svelte
+index d0790a7..b19da5c 100644
+--- a/src/lib/components/Inspector.svelte
++++ b/src/lib/components/Inspector.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { selectedRegion, regionStats, zoneStats, storyComplete } from "$lib/stores/windStore";
+ 	import { infoCards, faqCategories } from "$lib/data/faq";
+ 	import type { InfoCard, GraphicKey } from "$lib/data/faq";
+@@ -18,28 +19,28 @@
+ 		track('Story Replay');
+ 		selectedRegion.set(null);
+ 		storyComplete.set(false);
+-		goto("/", { noScroll: true });
++		goto(base + "/", { noScroll: true });
+ 	}
+ 
+ 	const graphicSrc: Record<GraphicKey, string> = {
+-		"winter-power": "/graphics/winterkraft.png",
+-		"windrad-height": "/graphics/windrad-height.png",
+-		"rotor-growth": "/graphics/rotordurchmesser.png",
+-		"land-use": "/graphics/flaechenbedarf.jpg",
+-		"repowering": "/graphics/repowering.png",
+-		"bird-population": "/graphics/bird-population.png",
+-		"sound-level": "/graphics/sound-level.png",
+-		"infrasound": "/graphics/infraschall-vergleich.jpg",
+-		"merit-order": "/graphics/merit-order.jpg",
+-		"eag-marktpraemie": "/graphics/eag-marktpraemie.jpg",
++		"winter-power": base + "/graphics/winterkraft.png",
++		"windrad-height": base + "/graphics/windrad-height.png",
++		"rotor-growth": base + "/graphics/rotordurchmesser.png",
++		"land-use": base + "/graphics/flaechenbedarf.jpg",
++		"repowering": base + "/graphics/repowering.png",
++		"bird-population": base + "/graphics/bird-population.png",
++		"sound-level": base + "/graphics/sound-level.png",
++		"infrasound": base + "/graphics/infraschall-vergleich.jpg",
++		"merit-order": base + "/graphics/merit-order.jpg",
++		"eag-marktpraemie": base + "/graphics/eag-marktpraemie.jpg",
+ 	};
+ 
+ 	// Photo backgrounds for the bento grid tiles (by card id)
+ 	const bentoBg: Record<string, string> = {
+-		"winter-power": "/images/winter.jpg",
+-		"technical-data": "/images/powerplant.jpg",
+-		"land-use": "/images/sky.jpg",
+-		"repowering": "/images/repowering.jpg",
++		"winter-power": base + "/images/winter.jpg",
++		"technical-data": base + "/images/powerplant.jpg",
++		"land-use": base + "/images/sky.jpg",
++		"repowering": base + "/images/repowering.jpg",
+ 	};
+ 
+ 	// Die URL ist die Quelle der Wahrheit: jede Auswahl — Karte, Suche, Zurücksetzen
+@@ -147,7 +148,7 @@
+ 		hat, will als Nächstes wissen, wie das gerechnet wurde — dort gehört er hin.
+ 	-->
+ 	<a
+-		href="/methodik"
++		href="{base}/methodik"
+ 		class="inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-3 py-1.5 transition-colors mb-8"
+ 		style="background: #eef3ff; color: var(--blue-dark);"
+ 	>
+@@ -210,7 +211,7 @@
+ 				Intro erneut ansehen
+ 			</button>
+ 			<a
+-				href="/methodik"
++				href="{base}/methodik"
+ 				class="inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-3 py-1.5 transition-colors"
+ 				style="background: #eef3ff; color: var(--blue-dark);"
+ 			>
+diff --git a/src/lib/components/Map.svelte b/src/lib/components/Map.svelte
+index 9e0fc22..f7ced87 100644
+--- a/src/lib/components/Map.svelte
++++ b/src/lib/components/Map.svelte
+@@ -2,6 +2,8 @@
+ 	import { onMount, onDestroy } from "svelte";
+ 	import { get } from "svelte/store";
+ 	import { goto } from "$app/navigation";
++	import { base } from "$app/paths";
++	import { registerStaticProtocol } from "$lib/config/staticTiles";
+ 	import { trackRegionSelect } from "$lib/analytics";
+ 	import {
+ 		mapInstance,
+@@ -28,6 +30,7 @@
+ 	import type { LayerSpecification } from "maplibre-gl";
+ 	import {
+ 		TILE_SERVER_BASE,
++		STATIC_TILES,
+ 		BASEMAP_STYLE,
+ 		AUSTRIA_CENTER,
+ 		AUSTRIA_ZOOM,
+@@ -123,6 +126,7 @@
+ 		const CONTEXT_OPACITY = 0.4;
+ 		// Dynamic import keeps maplibre-gl out of SSR bundle
+ 		const { default: maplibregl } = await import("maplibre-gl");
++		if (STATIC_TILES) registerStaticProtocol(maplibregl);
+ 		await import("maplibre-gl/dist/maplibre-gl.css");
+ 
+ 		const isMobile = () => window.innerWidth < 768;
+@@ -392,10 +396,10 @@
+ 		// ── Helpers (defined inside onMount so they close over `map` and `maplibregl`) ──
+ 
+ 		function addSources() {
+-			map.addSource("exclusion-schutz", { type: "geojson", data: "/data/exclusion_schutz.json" });
+-			map.addSource("exclusion-siedlung", { type: "geojson", data: "/data/exclusion_siedlung.json" });
+-			map.addSource("exclusion-sonstige", { type: "geojson", data: "/data/exclusion_sonstige.json" });
+-			map.addSource("exclusion-wind", { type: "geojson", data: "/data/exclusion_wind.json" });
++			map.addSource("exclusion-schutz", { type: "geojson", data: base + "/data/exclusion_schutz.json" });
++			map.addSource("exclusion-siedlung", { type: "geojson", data: base + "/data/exclusion_siedlung.json" });
++			map.addSource("exclusion-sonstige", { type: "geojson", data: base + "/data/exclusion_sonstige.json" });
++			map.addSource("exclusion-wind", { type: "geojson", data: base + "/data/exclusion_wind.json" });
+ 
+ 			// Vektorkacheln statt GeoJSON: die 15-MB-Datei wurde bei jedem Aufruf
+ 			// vollständig geladen, jetzt kommt nur der sichtbare Ausschnitt.
+@@ -416,12 +420,12 @@
+ 			// Windkraftzone gezeichnet — ein Ausschluss darf nie so aussehen.
+ 			map.addSource("official-exclusion", {
+ 				type: "geojson",
+-				data: "/data/official_exclusion.json",
++				data: base + "/data/official_exclusion.json",
+ 			});
+ 
+ 			map.addSource("official-zones", {
+ 				type: "geojson",
+-				data: "/data/official_zoning.json",
++				data: base + "/data/official_zoning.json",
+ 				generateId: true,
+ 			});
+ 
+@@ -431,7 +435,7 @@
+ 			// dort stehen 397 von 423 Anlagen außerhalb der ausgewiesenen Zonen.
+ 			map.addSource("wka-hulls", {
+ 				type: "geojson",
+-				data: "/data/wka_bestand_ausserhalb_zonen.json",
++				data: base + "/data/wka_bestand_ausserhalb_zonen.json",
+ 				generateId: true,
+ 			});
+ 
+@@ -456,7 +460,7 @@
+ 
+ 			map.addSource("zone-centroids", {
+ 				type: "geojson",
+-				data: "/data/zone_centroids.json",
++				data: base + "/data/zone_centroids.json",
+ 			});
+ 
+ 			map.addSource("municipalities", {
+@@ -486,7 +490,7 @@
+ 		// ── Austria mask: loaded from static GeoJSON ───────────────────────────────
+ 		async function addAustriaMask() {
+ 			try {
+-				const res = await fetch("/data/austria_outline.json");
++				const res = await fetch(base + "/data/austria_outline.json");
+ 				const feature: GeoJSON.Feature = await res.json();
+ 				const outline = feature.geometry as
+ 					| GeoJSON.Polygon
+@@ -1107,7 +1111,7 @@
+ 				if (!region) return;
+ 				selectedRegion.set(region);
+ 				trackRegionSelect(region, "map");
+-				goto("/regions/" + region.slug, { noScroll: true });
++				goto(base + "/regions/" + region.slug, { noScroll: true });
+ 			});
+ 
+ 			map.on("mouseleave", () => {
+diff --git a/src/lib/components/Scrollytelling.svelte b/src/lib/components/Scrollytelling.svelte
+index fc06637..9563233 100644
+--- a/src/lib/components/Scrollytelling.svelte
++++ b/src/lib/components/Scrollytelling.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { onMount } from "svelte";
+ 	import { fly, fade, slide } from "svelte/transition";
+ 	import type { Snippet } from "svelte";
+@@ -231,8 +232,8 @@
+ 	// ── Data loading ──────────────────────────────────────────────────────────
+ 	async function loadData() {
+ 		const [offGj, hullGj, statsTable] = await Promise.all([
+-			fetch("/data/official_zoning.json").then((r) => r.json()),
+-			fetch("/data/wka_bestand_ausserhalb_zonen.json").then((r) => r.json()),
++			fetch(base + "/data/official_zoning.json").then((r) => r.json()),
++			fetch(base + "/data/wka_bestand_ausserhalb_zonen.json").then((r) => r.json()),
+ 			loadRegionStats(),
+ 		]);
+ 		officialAreaHa = offGj.features.reduce(
+diff --git a/src/lib/components/SearchBar.svelte b/src/lib/components/SearchBar.svelte
+index 33cb8ed..8ae9396 100644
+--- a/src/lib/components/SearchBar.svelte
++++ b/src/lib/components/SearchBar.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { goto } from '$app/navigation';
+ 	import { track, trackRegionSelect } from '$lib/analytics';
+ 	import { selectedRegion } from '$lib/stores/windStore';
+@@ -92,7 +93,7 @@
+ 	function selectRegion(r: Region) {
+ 		selectedRegion.set(r);
+ 		trackRegionSelect(r, 'search');
+-		goto('/regions/' + r.slug, { noScroll: true });
++		goto(base + '/regions/' + r.slug, { noScroll: true });
+ 		open = false;
+ 		activeIndex = -1;
+ 		inputEl?.blur();
+@@ -101,7 +102,7 @@
+ 	function clearSelection() {
+ 		track('Region Reset', { from: 'search' });
+ 		selectedRegion.set(null);
+-		goto('/', { noScroll: true });
++		goto(base + '/', { noScroll: true });
+ 		inputEl?.focus();
+ 	}
+ 
+diff --git a/src/lib/components/SiteFooter.svelte b/src/lib/components/SiteFooter.svelte
+index 0ce90a0..0d302c3 100644
+--- a/src/lib/components/SiteFooter.svelte
++++ b/src/lib/components/SiteFooter.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	/**
+ 	 * Fußzeile mit Datenhinweis — gleicher Wortlaut wie in der Presseaussendung
+ 	 * vom 25.11.2026 ("Datenhinweis & Methodik"). Auf der Kartenseite und auf
+@@ -43,7 +44,7 @@
+ 		>
+ 		{#if showMethodikLink}
+ 			<a
+-				href="/methodik"
++				href="{base}/methodik"
+ 				class="text-sm font-semibold transition-colors inline-flex items-center gap-1 underline-offset-2 hover:underline"
+ 				style="color: var(--blue-sky-ink);"
+ 			>
+@@ -52,7 +53,7 @@
+ 		{/if}
+ 		{#if showChangelogLink}
+ 			<a
+-				href="/changelog"
++				href="{base}/changelog"
+ 				class="text-sm font-semibold transition-colors inline-flex items-center gap-1 underline-offset-2 hover:underline"
+ 				style="color: var(--blue-sky-ink);"
+ 			>
+diff --git a/src/lib/config/tiles.ts b/src/lib/config/tiles.ts
+index b480856..4e719d0 100644
+--- a/src/lib/config/tiles.ts
++++ b/src/lib/config/tiles.ts
+@@ -15,7 +15,8 @@ export const TILE_ORIGIN = 'https://tiles.klimadashboard.org';
+  * relative URL nicht gegen die Seite aufgelöst wird. Die Karte läuft nur im
+  * Browser; der Fallback ist nur für den Import beim Server-Rendering da.
+  */
+-export const TILE_SERVER_BASE =
++export const STATIC_TILES = env.PUBLIC_STATIC_TILES === '1';
++export const TILE_SERVER_BASE = STATIC_TILES ? 'wkpm://static' :
+ 	// Auf Cloudflare: eigene Kachel-Subdomain hinter dem Cloudflare-Cache
+ 	// (wrangler.jsonc, PUBLIC_TILE_BASE). Dann zählt keine Kachel als
+ 	// Worker-Anfrage. Leer = Proxy wie oben.
+diff --git a/src/lib/data/regionStats.ts b/src/lib/data/regionStats.ts
+index 12012f6..e524235 100644
+--- a/src/lib/data/regionStats.ts
++++ b/src/lib/data/regionStats.ts
+@@ -1,3 +1,4 @@
++import { base } from '$app/paths';
+ import type { Region, ZoneStats, OfficialZoneType } from '$lib/stores/windStore';
+ 
+ /**
+@@ -54,7 +55,7 @@ export interface RegionStatsTable {
+ let cache: Promise<RegionStatsTable | null> | null = null;
+ 
+ export function loadRegionStats(): Promise<RegionStatsTable | null> {
+-	cache ??= fetch('/data/region_stats.json')
++	cache ??= fetch(base + '/data/region_stats.json')
+ 		.then((r) => (r.ok ? (r.json() as Promise<RegionStatsTable>) : null))
+ 		.catch(() => null);
+ 	return cache;
+diff --git a/src/lib/labor/data.ts b/src/lib/labor/data.ts
+index af0e53a..0ffc135 100644
+--- a/src/lib/labor/data.ts
++++ b/src/lib/labor/data.ts
+@@ -1,4 +1,5 @@
+ import { env } from '$env/dynamic/public';
++import { base } from '$app/paths';
+ 
+ /**
+  * Wo die Labordaten liegen (flaechenlabor.tif + flaechenlabor.json).
+@@ -7,7 +8,7 @@ import { env } from '$env/dynamic/public';
+  * Der Server muss HTTP-Range-Anfragen beantworten: Das TIF wird nur
+  * stückweise für das gewählte Gebiet gelesen.
+  */
+-export const LABOR_DATA_BASE = (env.PUBLIC_LABOR_DATA_BASE || '/labor-data').replace(/\/+$/, '');
++export const LABOR_DATA_BASE = (env.PUBLIC_LABOR_DATA_BASE || base + '/labor-data').replace(/\/+$/, '');
+ 
+ export interface LaborDataUrls {
+ 	tifUrl: string;
+diff --git a/src/lib/labor/ui/LaborApp.svelte b/src/lib/labor/ui/LaborApp.svelte
+index 056095f..e3a7d46 100644
+--- a/src/lib/labor/ui/LaborApp.svelte
++++ b/src/lib/labor/ui/LaborApp.svelte
+@@ -1,4 +1,7 @@
+ <script lang="ts">
++	import { base as sitePath } from '$app/paths';
++	import { STATIC_TILES } from '$lib/config/tiles';
++	import { registerStaticProtocol } from '$lib/config/staticTiles';
+ 	import { onDestroy, onMount } from 'svelte';
+ 	import { dev } from '$app/environment';
+ 	import { replaceState } from '$app/navigation';
+@@ -91,6 +94,7 @@
+ 		let destroyed = false;
+ 		(async () => {
+ 			const maplibregl = (await import('maplibre-gl')).default;
++			if (STATIC_TILES) registerStaticProtocol(maplibregl);
+ 			await import('maplibre-gl/dist/maplibre-gl.css');
+ 			if (destroyed) return;
+ 			const m = new maplibregl.Map({
+@@ -656,7 +660,7 @@
+ 
+ <div class="labor" class:touch={device.touch} class:narrow={device.narrow} style:--sheet-h="{device.sheetPx}px">
+ 	<header>
+-		<a href="/" class="back" onclick={backToMap}>← Karte</a>
++		<a href="{sitePath}/" class="back" onclick={backToMap}>← Karte</a>
+ 		{#if device.narrow}
+ 			<strong class="stg">{st.stage === 'wind' ? 'Windradlabor' : 'Flächenlabor'}</strong>
+ 			{#if st.area}<span class="muted">{rectKm2(st.area).toFixed(0)} km²</span>{/if}
+@@ -768,7 +772,7 @@
+ 					<div class="sel-k">Flächenlabor</div>
+ 					<p><b>Labordaten nicht verfügbar.</b></p>
+ 					<p>Die Rasterdaten für das Flächenlabor konnten nicht geladen werden. Die übrige Karte ist davon nicht betroffen.</p>
+-					<a class="primary" href="/" onclick={backToMap}>Zurück zur Karte</a>
++					<a class="primary" href="{sitePath}/" onclick={backToMap}>Zurück zur Karte</a>
+ 				</div>
+ 			{:else if st.stage === 'select' && !autoStart}
+ 				<div class="selectbox" class:docked={device.narrow}>
+diff --git a/src/lib/labor/ui/LaborSelect.svelte b/src/lib/labor/ui/LaborSelect.svelte
+index 00659bd..3393c00 100644
+--- a/src/lib/labor/ui/LaborSelect.svelte
++++ b/src/lib/labor/ui/LaborSelect.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	/**
+ 	 * Gebietswahl fürs Labor auf der Dashboard-Karte: Rechteck aufziehen,
+ 	 * verschieben, Haken → /flaechenlabor öffnet sich für genau dieses Gebiet.
+@@ -83,7 +84,7 @@
+ 		const c = map.getCenter();
+ 		const q = `area=${draft.c0},${draft.r0},${draft.c1},${draft.r1}&center=${c.lng.toFixed(5)},${c.lat.toFixed(5)}&zoom=${map.getZoom().toFixed(2)}`;
+ 		close();
+-		goto(`/flaechenlabor?${q}`);
++		goto(`${base}/flaechenlabor?${q}`);
+ 	}
+ 	function close() {
+ 		cancelDraw();
+diff --git a/src/lib/labor/ui/WindStage.svelte b/src/lib/labor/ui/WindStage.svelte
+index 41c57f8..af259de 100644
+--- a/src/lib/labor/ui/WindStage.svelte
++++ b/src/lib/labor/ui/WindStage.svelte
+@@ -12,7 +12,8 @@
+ 	import DrawBar from './DrawBar.svelte';
+ 	import Sheet, { type Level } from './Sheet.svelte';
+ 	import WindRose from './WindRose.svelte';
+-	import { TURBINE_LAYER, TURBINE_TILES } from '$lib/config/tiles';
++	import { TURBINE_LAYER, TURBINE_TILES, STATIC_TILES } from '$lib/config/tiles';
++	import { staticTile } from '$lib/config/staticTiles';
+ 	import { VectorTile } from '@mapbox/vector-tile';
+ 	import Pbf from 'pbf';
+ 	import EconomyPanel from './EconomyPanel.svelte';
+@@ -180,7 +181,7 @@
+ 					jobs.push(
+ 						(async () => {
+ 							const url = TURBINE_TILES.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y));
+-							const r = await fetch(url);
++							const r = STATIC_TILES ? new Response(await staticTile(url)) : await fetch(url);
+ 							if (r.status === 204 || r.status === 404) return [];
+ 							if (!r.ok) throw new Error(`Kachel ${r.status}`);
+ 							const buf = await r.arrayBuffer();
+diff --git a/src/lib/labor/ui/dashboardLayers.ts b/src/lib/labor/ui/dashboardLayers.ts
+index 9a09e13..59b232e 100644
+--- a/src/lib/labor/ui/dashboardLayers.ts
++++ b/src/lib/labor/ui/dashboardLayers.ts
+@@ -1,3 +1,4 @@
++import { base } from '$app/paths';
+ import type { Map as MlMap } from 'maplibre-gl';
+ import {
+ 	POSSIBLE_ZONES_TILES,
+@@ -37,8 +38,8 @@ export function addDashboardLayers(map: MlMap, visible: boolean) {
+ 			maxzoom: POSSIBLE_ZONES_MAX_ZOOM,
+ 			attribution: '© Klimadashboard'
+ 		});
+-	if (!map.getSource('dash-zones')) map.addSource('dash-zones', { type: 'geojson', data: '/data/official_zoning.json' });
+-	if (!map.getSource('dash-hulls')) map.addSource('dash-hulls', { type: 'geojson', data: '/data/wka_bestand_ausserhalb_zonen.json' });
++	if (!map.getSource('dash-zones')) map.addSource('dash-zones', { type: 'geojson', data: base + '/data/official_zoning.json' });
++	if (!map.getSource('dash-hulls')) map.addSource('dash-hulls', { type: 'geojson', data: base + '/data/wka_bestand_ausserhalb_zonen.json' });
+ 	if (!map.getSource('dash-turbines'))
+ 		map.addSource('dash-turbines', {
+ 			type: 'vector',
+diff --git a/src/routes/(app)/+layout.svelte b/src/routes/(app)/+layout.svelte
+index 4bb1b07..e1083dd 100644
+--- a/src/routes/(app)/+layout.svelte
++++ b/src/routes/(app)/+layout.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import Map from "$lib/components/Map.svelte";
+ 	import WindParticles from "$lib/components/WindParticles.svelte";
+ 	import DotGrid from "$lib/components/DotGrid.svelte";
+@@ -30,14 +31,14 @@
+ 			storyComplete.set(true);
+ 		}
+ 		if (browser) {
+-			fetch("/data/zone_stats.json")
++			fetch(base + "/data/zone_stats.json")
+ 				.then((r) => r.json())
+ 				.then((stats) => zoneStats.set(stats))
+ 				.catch(() => {});
+ 		}
+ 	});
+ 
+-	const isRoot = $derived($page.url.pathname === "/");
++	const isRoot = $derived($page.url.pathname === base + '/');
+ 	const showStory = $derived(browser && isRoot && !$storyComplete);
+ 
+ 	// Höhenübergang nur beim Wechsel Story → Karte. Läge er dauerhaft auf der
+diff --git a/src/routes/+error.svelte b/src/routes/+error.svelte
+index cf830d2..32978af 100644
+--- a/src/routes/+error.svelte
++++ b/src/routes/+error.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import { page } from '$app/stores';
+ 	import SeoHead from '$lib/components/SeoHead.svelte';
+ 
+@@ -28,7 +29,7 @@
+ 		</h1>
+ 		<p class="text-base leading-relaxed text-slate-600 mb-6">{message}</p>
+ 		<a
+-			href="/"
++			href="{base}/"
+ 			class="inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-4 py-2 transition-colors"
+ 			style="background: #eef3ff; color: var(--blue-dark);"
+ 		>
+diff --git a/src/routes/+layout.svelte b/src/routes/+layout.svelte
+index cc66541..2b7a5b7 100644
+--- a/src/routes/+layout.svelte
++++ b/src/routes/+layout.svelte
+@@ -1,22 +1,24 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	import './layout.css';
+ 	import SeoHead from '$lib/components/SeoHead.svelte';
+ 	import DonationBanner from '$lib/components/DonationBanner.svelte';
+ 	import { page } from '$app/stores';
+ 	import { dev } from '$app/environment';
+ 	import { RYBBIT_SITE_ID } from '$lib/analytics';
++	import { STATIC_TILES } from '$lib/config/tiles';
+ 
+ 	let { children } = $props();
+ 
+ 	// Grundangaben für jede Seite. Einzelseiten setzen eigene Tags über eine
+ 	// zweite <SeoHead>-Instanz; steht derselbe Tag zweimal im Head, gewinnt der
+ 	// zuletzt gerenderte — also der der Seite.
+-	const isRoot = $derived($page.url.pathname === '/');
++	const isRoot = $derived($page.url.pathname === base + '/');
+ </script>
+ 
+ <svelte:head>
+ 	<!-- Rybbit wie in klimadashboard-core; lokal aus, damit Entwicklung die Zahlen nicht verfälscht. -->
+-	{#if !dev}
++	{#if !dev && !STATIC_TILES}
+ 		<script src="https://analytics.klimadashboard.org/api/script.js" data-site-id={RYBBIT_SITE_ID} defer></script>
+ 	{/if}
+ </svelte:head>
+@@ -32,6 +34,16 @@
+ 	{@render children()}
+ </div>
+ 
+-{#if !$page.url.pathname.startsWith('/flaechenlabor')}
++{#if !$page.url.pathname.startsWith(base + '/flaechenlabor')}
+ 	<DonationBanner />
+ {/if}
++
++{#if STATIC_TILES}
++	<div class="draft-watermark" aria-hidden="true">ENTWURF</div>
++	<div class="draft-note">Entwurf – keine amtliche Auswertung, Daten Stand 12/2026</div>
++{/if}
++
++<style>
++	.draft-watermark { position: fixed; inset: 0; display: grid; place-items: center; font-size: min(22vw, 220px); font-weight: 800; letter-spacing: 0.08em; color: rgb(30 41 59 / 0.05); transform: rotate(-20deg); pointer-events: none; z-index: 5; user-select: none; }
++	.draft-note { position: fixed; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 11px; color: #475569; background: rgb(255 255 255 / 0.85); padding: 1px 8px; border-radius: 4px; pointer-events: none; z-index: 5; white-space: nowrap; }
++</style>
+diff --git a/src/routes/changelog/+page.svelte b/src/routes/changelog/+page.svelte
+index abde6cd..e4a1b78 100644
+--- a/src/routes/changelog/+page.svelte
++++ b/src/routes/changelog/+page.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	// Änderungsprotokoll der Daten. Zeigt nur die jeweils aktuelle Lieferung (Entscheidung 3.12.2026), frühere stehen in PIPELINE.md; die Zahlen
+ 	// stammen aus dem Band-für-Band-Vergleich gegen die Vorlieferung und aus
+ 	// geodata/zone_stats.json bzw. region_stats.json (siehe PIPELINE.md).
+@@ -55,7 +56,7 @@
+ <nav class="border-b border-slate-200 bg-white sticky top-0 z-10">
+ 	<div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
+ 		<a
+-			href="/"
++			href="{base}/"
+ 			class="flex items-center gap-2 text-sm font-semibold transition-colors rounded focus-visible:ring-2 focus-visible:ring-blue-400"
+ 			style="color: var(--blue-dark);"
+ 		>
+@@ -83,7 +84,7 @@
+ 		<p class="text-lg text-slate-600 leading-relaxed max-w-2xl">
+ 			Die Karte beruht auf dem Datensatz „Abschichtung Windkraft Österreich“, der laufend verbessert
+ 			wird. Hier steht, was sich mit der letzten Aktualisierung geändert hat. Wie wir grundsätzlich
+-			rechnen, erklärt die <a href="/methodik" class="underline underline-offset-2 hover:text-slate-900">Methodik</a>.
++			rechnen, erklärt die <a href="{base}/methodik" class="underline underline-offset-2 hover:text-slate-900">Methodik</a>.
+ 		</p>
+ 		<p class="text-base text-slate-700 leading-relaxed max-w-2xl mt-4">
+ 			<strong>Datensatz:</strong> J. Hurt, „Wind power exclusion and suitability areas for Austria on a
+diff --git a/src/routes/methodik/+page.svelte b/src/routes/methodik/+page.svelte
+index f2138b9..bad77c1 100644
+--- a/src/routes/methodik/+page.svelte
++++ b/src/routes/methodik/+page.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { base } from '$app/paths';
+ 	// Methodik nach der Kurzfassung „Methodik_Kurzfassung_Website“ (November 2026),
+ 	// die die frühere, ausführliche Seite mit Band-Tabelle vollständig ersetzt.
+ 	// Abweichungen vom Dokument, abgestimmt am 18.11.2026:
+@@ -138,7 +139,7 @@
+ <nav class="border-b border-slate-200 bg-white sticky top-0 z-10">
+ 	<div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
+ 		<a
+-			href="/"
++			href="{base}/"
+ 			class="flex items-center gap-2 text-sm font-semibold transition-colors rounded focus-visible:ring-2 focus-visible:ring-blue-400"
+ 			style="color: var(--blue-dark);"
+ 		>
+@@ -188,7 +189,7 @@
+ 			Diese Seite erklärt, welche Daten wir verwenden, wie wir die Potenzialflächen berechnen und
+ 			was die Karte zeigt.
+ 		</p>
+-		<p class="text-sm text-slate-600 mt-3">Letztes Update: Dezember 2026 · <a href="/changelog" class="underline underline-offset-2 hover:text-slate-900">Was sich geändert hat</a></p>
++		<p class="text-sm text-slate-600 mt-3">Letztes Update: Dezember 2026 · <a href="{base}/changelog" class="underline underline-offset-2 hover:text-slate-900">Was sich geändert hat</a></p>
+ 	</div>
+ 
+ 	<!--
+diff --git a/src/routes/robots.txt/+server.ts b/src/routes/robots.txt/+server.ts
+deleted file mode 100644
+index 3b290d0..0000000
+--- a/src/routes/robots.txt/+server.ts
++++ /dev/null
+@@ -1,29 +0,0 @@
+-import type { RequestHandler } from './$types';
+-
+-/**
+- * robots.txt als Route statt als statische Datei.
+- *
+- * Grund: die `Sitemap:`-Zeile muss laut Spezifikation eine absolute URL
+- * enthalten. Eine statische Datei müsste die Domain hartkodieren und wäre in
+- * Preview-Deployments und nach einem Domainwechsel still falsch; hier kommt sie
+- * aus der Request-Origin.
+- */
+-export const GET: RequestHandler = async ({ url, setHeaders }) => {
+-	const body = `# Windkraft Österreich – Potenzialatlas
+-
+-User-agent: *
+-Allow: /
+-
+-# Datenendpunkte: reine GeoJSON-Auslieferung für die Karte, kein Seiteninhalt.
+-# Crawler würden hier zweistellige Megabytebeträge ziehen, ohne dass etwas
+-# Indexierbares dabei herauskommt.
+-Disallow: /data/
+-
+-Sitemap: ${url.origin}/sitemap.xml
+-`;
+-	setHeaders({
+-		'Content-Type': 'text/plain; charset=utf-8',
+-		'Cache-Control': 'public, max-age=3600, s-maxage=3600'
+-	});
+-	return new Response(body);
+-};
+diff --git a/src/routes/sitemap.xml/+server.ts b/src/routes/sitemap.xml/+server.ts
+deleted file mode 100644
+index a449a45..0000000
+--- a/src/routes/sitemap.xml/+server.ts
++++ /dev/null
+@@ -1,88 +0,0 @@
+-import type { RequestHandler } from './$types';
+-
+-/**
+- * Sitemap über alle Gemeinde- und Bezirksseiten.
+- *
+- * Die Gemeindeseiten sind der eigentliche Suchmaschinen-Einstieg — jemand sucht
+- * "Windkraft <Gemeindename>", nicht "Potenzialatlas". Ohne Sitemap findet ein
+- * Crawler sie praktisch nicht: sie sind nirgends verlinkt, sondern nur über die
+- * Suche erreichbar, und die läuft über JavaScript.
+- *
+- * Die Liste kommt zur Laufzeit aus der Regions-API und wird eine Stunde
+- * gecacht — die Regionen ändern sich selten, aber ein fixes Einbacken zur
+- * Bauzeit würde bei jedem Gemeindezusammenschluss stillschweigend veralten.
+- */
+-
+-const REGIONS_API = 'https://base.klimadashboard.org/items/regions';
+-const CACHE_SECONDS = 3600;
+-
+-interface RegionRow {
+-	slug: string;
+-	layer: string;
+-}
+-
+-function escapeXml(value: string): string {
+-	return value.replace(/[<>&'"]/g, (c) =>
+-		({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c] as string
+-	);
+-}
+-
+-async function fetchRegions(fetcher: typeof fetch): Promise<RegionRow[]> {
+-	const params = new URLSearchParams({
+-		'filter[country][_eq]': 'AT',
+-		'filter[layer][_in]': 'municipality,district',
+-		fields: 'slug,layer',
+-		limit: '-1'
+-	});
+-	const res = await fetcher(`${REGIONS_API}?${params}`);
+-	if (!res.ok) return [];
+-	const json = await res.json();
+-	return (json.data as RegionRow[]) ?? [];
+-}
+-
+-export const GET: RequestHandler = async ({ url, fetch, setHeaders }) => {
+-	const origin = url.origin;
+-	const today = new Date().toISOString().slice(0, 10);
+-
+-	// Feste Seiten zuerst, dann die Regionen. Bezirke bekommen eine etwas
+-	// höhere Priorität als Gemeinden, weil sie mehr Fläche abdecken.
+-	const entries: Array<{ loc: string; priority: string; changefreq: string }> = [
+-		{ loc: `${origin}/`, priority: '1.0', changefreq: 'weekly' },
+-		{ loc: `${origin}/methodik`, priority: '0.6', changefreq: 'monthly' }
+-	];
+-
+-	// Ein Slug ist doppelt vergeben (`wien` als Gemeinde und als Bezirk) — in der
+-	// Sitemap darf dieselbe URL nur einmal stehen.
+-	const seen = new Set<string>();
+-	for (const region of await fetchRegions(fetch)) {
+-		if (!region.slug || seen.has(region.slug)) continue;
+-		seen.add(region.slug);
+-		entries.push({
+-			loc: `${origin}/regions/${region.slug}`,
+-			priority: region.layer === 'district' ? '0.7' : '0.5',
+-			changefreq: 'monthly'
+-		});
+-	}
+-
+-	const body =
+-		'<?xml version="1.0" encoding="UTF-8"?>\n' +
+-		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+-		entries
+-			.map(
+-				(e) =>
+-					`\t<url>\n` +
+-					`\t\t<loc>${escapeXml(e.loc)}</loc>\n` +
+-					`\t\t<lastmod>${today}</lastmod>\n` +
+-					`\t\t<changefreq>${e.changefreq}</changefreq>\n` +
+-					`\t\t<priority>${e.priority}</priority>\n` +
+-					`\t</url>`
+-			)
+-			.join('\n') +
+-		'\n</urlset>\n';
+-
+-	setHeaders({
+-		'Content-Type': 'application/xml; charset=utf-8',
+-		'Cache-Control': `public, max-age=${CACHE_SECONDS}, s-maxage=${CACHE_SECONDS}`
+-	});
+-	return new Response(body);
+-};
+diff --git a/src/routes/tiles/[...path]/+server.ts b/src/routes/tiles/[...path]/+server.ts
+deleted file mode 100644
+index 2989dee..0000000
+--- a/src/routes/tiles/[...path]/+server.ts
++++ /dev/null
+@@ -1,87 +0,0 @@
+-import { error } from '@sveltejs/kit';
+-import { dev } from '$app/environment';
+-import { TILE_ORIGIN } from '$lib/config/tiles';
+-import type { RequestHandler } from './$types';
+-
+-/**
+- * Kachel-Proxy vor dem Kachelserver, damit Vercels CDN die Kacheln vorhält.
+- * Warum, steht bei TILE_SERVER_BASE in config/tiles.ts.
+- *
+- * Nur die Kachelsätze dieser Karte und nur Kachelpfade, kein offener Proxy
+- * auf den ganzen Server. Die Daten werden damit nicht weitergegeben, nur
+- * dieselben Kacheln wie bisher unter anderer Adresse ausgeliefert.
+- */
+-const ALLOWED = /^data\/(windkraft_[a-z0-9_]+|municipalities-at)\/\d{1,2}\/\d{1,6}\/\d{1,6}\.(pbf|png)$/;
+-
+-const ON_WORKERS = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+-
+-// Browser eine Stunde, CDN eine Woche. Ein neues Deployment leert den
+-// CDN-Cache ohnehin; neue Daten bekommen bisher auch neue Kachelsatz-IDs.
+-const CACHE = 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400';
+-
+-export const GET: RequestHandler = async ({ params }) => {
+-	const path = params.path;
+-	if (!ALLOWED.test(path)) error(404, 'Not found');
+-
+-	// Entwicklungsserver: noch nicht hochgeladene Kachelsätze aus scripts/raster/.
+-	if (dev) {
+-		const { localTile } = await import('$lib/server/localTiles');
+-		const tile = await localTile(path);
+-		if (tile !== undefined) {
+-			const headers: Record<string, string> = {
+-				'cache-control': 'no-store',
+-				'content-type': 'application/x-protobuf'
+-			};
+-			if (tile && tile[0] === 0x1f && tile[1] === 0x8b) headers['content-encoding'] = 'gzip';
+-			return new Response(tile ? new Uint8Array(tile) : null, { headers });
+-		}
+-	}
+-
+-	let upstream: Response;
+-	try {
+-		// Globales fetch, nicht das von SvelteKit: es geht an einen fremden Host.
+-		upstream = await fetch(`${TILE_ORIGIN}/${path}`, { signal: AbortSignal.timeout(10_000) });
+-	} catch {
+-		return new Response(null, { status: 504, headers: { 'cache-control': 'no-store' } });
+-	}
+-
+-	const isPbf = path.endsWith('.pbf');
+-
+-	// 204 = leere Kachel. Für Vektorkacheln als leere 200 weitergeben, damit
+-	// das CDN sie sicher zwischenspeichert; MapLibre liest einen leeren Puffer
+-	// als leere Kachel. Rasterkacheln bleiben 204 (ein leeres PNG wäre kaputt).
+-	if (upstream.status === 204 || upstream.status === 404) {
+-		return new Response(null, {
+-			status: isPbf ? 200 : upstream.status,
+-			headers: { 'cache-control': CACHE, 'content-type': isPbf ? 'application/x-protobuf' : 'image/png' }
+-		});
+-	}
+-	if (!upstream.ok) {
+-		return new Response(null, { status: 502, headers: { 'cache-control': 'no-store' } });
+-	}
+-
+-	let body = new Uint8Array(await upstream.arrayBuffer());
+-	const headers: Record<string, string> = {
+-		'cache-control': CACHE,
+-		'content-type': isPbf ? 'application/x-protobuf' : 'image/png',
+-		'access-control-allow-origin': '*'
+-	};
+-	if (!isPbf) return new Response(body, { headers });
+-
+-	// Ob die gzip-Kodierung des Kachelservers hier noch drauf ist, hängt an
+-	// der Laufzeit (Node entpackt beim fetch, Workers nicht immer). Darum an
+-	// den Bytes prüfen und auf die rohe Kachel bringen.
+-	if (body[0] === 0x1f && body[1] === 0x8b) {
+-		const raw = new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'));
+-		body = new Uint8Array(await new Response(raw).arrayBuffer());
+-	}
+-
+-	// Auf Workers roh und ohne Content-Encoding: Cloudflare komprimiert für
+-	// den Client selbst. Mit gesetztem Content-Encoding legte der Cache von
+-	// adapter-cloudflare die gepackte Fassung ab und packte sie beim nächsten
+-	// Treffer noch einmal — MapLibre bekam doppelt gepackte Kacheln.
+-	if (ON_WORKERS) return new Response(body, { headers });
+-	headers['content-encoding'] = 'gzip';
+-	const gz = new Blob([body]).stream().pipeThrough(new CompressionStream('gzip'));
+-	return new Response(gz, { headers });
+-};
+diff --git a/svelte.config.js b/svelte.config.js
+index aa8c98e..864da11 100644
+--- a/svelte.config.js
++++ b/svelte.config.js
+@@ -1,43 +1,23 @@
+-import vercel from '@sveltejs/adapter-vercel';
+-import cloudflare from '@sveltejs/adapter-cloudflare';
++import adapter from '@sveltejs/adapter-static';
+ 
+ /**
+- * Hosting: Cloudflare Workers (wrangler.jsonc), Umzug von Vercel am 24.11.2026.
+- *
+- * Grund: Auf Vercel Hobby wäre nach rund 5.000–8.000 Besuchen im Monat
+- * Schluss gewesen (1 Mio. CDN-Anfragen, ~125 je Besuch) und die Seite dann
+- * 30 Tage gesperrt. Bei Cloudflare sind statische Dateien und Datenübertragung
+- * frei; nur der Seitenaufruf selbst startet den Worker.
+- *
+- * Solange Vercel noch baut (Umstellungsphase), wählt die Umgebungsvariable
+- * VERCEL dort weiter den Vercel-Adapter. Danach kann der Zweig weg.
++ * Statische Testseite (GitHub Pages, Projektseite iqopi-wk-test).
++ * Nicht das Dashboard-Hosting: kein Cloudflare/Vercel, keine Server-Routen.
+  */
+-const adapter = process.env.VERCEL
+-	? // Frankfurt statt Washington (iad1): Publikum, Regions-API und
+-		// Kachelserver sitzen in Europa.
+-		vercel({ regions: ['fra1'] })
+-	: cloudflare({
+-			// Die lokale Workers-Emulation (dev, prerender) ohne Zustand auf der
+-			// Platte: Bindungen wie KV/D1 gibt es hier nicht, und die SQLite-
+-			// Dateien unter .wrangler/state führten zu "database is locked".
+-			platformProxy: { persist: false }
+-		});
++const base = process.env.BASE_PATH ?? '/iqopi-wk-test';
+ 
+ /** @type {import('@sveltejs/kit').Config} */
+ const config = {
+ 	compilerOptions: {
+-		// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+ 		runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
+ 	},
+ 	kit: {
+-		adapter,
++		adapter: adapter({ fallback: '404.html' }),
++		paths: { base },
+ 		prerender: {
+-			// Für kanonische URLs und og:url (SeoHead liest $page.url.origin);
+-			// ohne das stünde dort http://sveltekit-prerender.
+-			origin: 'https://winddashboard.at',
+-			// ~2.200 Regionsseiten, jede mit einer Abfrage an die Regions-API.
+-			concurrency: 8,
+-			// Gefolgte Links ins Leere sollen den Build nicht abbrechen.
++			origin: 'https://hurtjan.github.io',
++			crawl: false,
++			entries: ['/', '/methodik', '/changelog'],
+ 			handleHttpError: 'warn',
+ 			handleMissingId: 'ignore'
+ 		}
