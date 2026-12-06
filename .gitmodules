@@ -1,0 +1,8 @@
+[submodule "winddashboard"]
+	path = winddashboard
+	url = https://github.com/hurtjan/winddashboard.git
+	branch = static-base
+[submodule "abschichtung"]
+	path = abschichtung
+	url = https://github.com/hurtjan/windkraft-oe-abschichtung.git
+	branch = main
