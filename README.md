@@ -12,7 +12,7 @@ Seite braucht keinen Server, alle Daten liegen als Dateien in diesem Repository.
 
 - **Hauptversion** (diese Adresse): Karte, Flächenlabor (`flaechenlabor`) und Windradlabor
   (Windräder frei oder als Muster setzen, optimieren mit Varianten, Lineal; Reiter Lärm mit
-  Pegel, Hintergrund (L95) und „Wie viel lauter“ sowie Schattenwurf). Code: Fork-Branch `feat/laerm-schatten`.
+  Pegel, Hintergrund (L95) und „Wie viel lauter“ sowie Schattenwurf, Straßen in Lärm/Schatten). Code: Fork-Branch `feat/laerm-schatten`.
 - **Vorschlag Flächenlabor** (`flaechenlabor-pr/`): nur das Flächenlabor (Stufe 1), als
   Vorschau zur Diskussion. Sie liest Kacheln und Daten aus dieser Hauptversion.
 
