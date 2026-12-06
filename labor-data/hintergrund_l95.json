@@ -1,0 +1,33 @@
+{
+ "schema": "1.0.0",
+ "produkt": "hintergrund_l95",
+ "quelle_tif": "hintergrundlaerm.tif",
+ "methode_version": "0.5.0",
+ "crs": "EPSG:31287",
+ "pixel_m": 25.0,
+ "width": 24001,
+ "height": 14001,
+ "origin": [
+  99987.5,
+  600012.5
+ ],
+ "dtype": "uint8",
+ "nodata": 0,
+ "skala_db": 0.25,
+ "einheit": "dB(A)",
+ "kode_1": "kein Beitrag (Wert 0,25 dB, praktisch kein Pegel)",
+ "baender": [
+  "l95_nacht_v06",
+  "l95_nacht_v08",
+  "l95_nacht_v10"
+ ],
+ "windfaelle_m_s_nabe_150m": [
+  6.0,
+  8.0,
+  10.0
+ ],
+ "beschreibung": "L95 Hintergrundgeräusch nachts (22-06 Uhr) aus Straßenverkehr und Windgeräusch; Wert × 0,25 = dB(A), 0 = keine Daten",
+ "quelle": "Verkehr von Autobahn und Schnellstraße an der strategischen Lärmkarte 2022 kalibriert (Datenquelle: www.laerminfo.at, CC BY 4.0); Windgeräusch an UVP-Schallgutachten kalibriert; Straßennetz OpenStreetMap (ODbL)",
+ "weitergabe": "nur Labor, nicht Zenodo",
+ "doku": "docs/schnittstelle/hintergrundlaerm.md"
+}

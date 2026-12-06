@@ -57,3 +57,6 @@ Zusammenfassung. Code: `winddashboard/src/lib/labor/wind/impact/`
 Oberfläche `ui/NoisePanel.svelte`, `ui/ShadowPanel.svelte`, `ui/ImpactPanel.svelte`,
 `ui/impactLayer.ts`. Beschreibung: `winddashboard/docs/windradlabor-laerm-schatten.md`.
 Modellrechnung für Tests, keine Gutachten.
+
+
+**Stand 6.12.2026:** Der vollständige, aktuelle Code des Windradlabors (Lärm, Schatten, Hintergrund L95, Muster setzen) liegt im Submodul `winddashboard/` (Fork-Branch `feat/laerm-schatten`); die Auszüge hier sind älter.
