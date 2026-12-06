@@ -1,0 +1,1 @@
+var e=`/data/osm_turbines.json`,t=`/iqopi-wk-test`.replace(/\/+$/,``),n=`ENTWURF`;export{e as n,n as r,t};
